@@ -16,7 +16,8 @@ Todo gratis: Vercel (la web) + Supabase (base de datos y funciones) + Resend (em
 
 ## Funciones automáticas (Supabase Edge Functions)
 - `avisar-reserva`: email a Rubén por cada pedido nuevo de la web.
-- `sincronizar`: lee Booking/Airbnb cada 30 min (pg_cron), avisa dobles reservas.
+- `sincronizar`: lee Booking/Airbnb cada 15 min (pg_cron), avisa reservas nuevas, cancelaciones y dobles reservas.
+  La lógica está en `sync_booking.sql` (función `sincronizar_eventos`). Prueba local: `psql -d <base_vacia> -f supabase/tests/sync_booking_test.sql`.
 - `diario`: 10 hs — recordatorios y pedidos de reseña (con dominio propio) y resumen semanal los lunes.
 
 ## Pendiente para activar los emails
