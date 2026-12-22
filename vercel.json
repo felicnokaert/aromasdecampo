@@ -31,6 +31,10 @@
     {
       "source": "/escapada-a-colon-en-familia",
       "destination": "/escapada-a-colon-en-familia.html"
+    },
+    {
+      "source": "/recorrido",
+      "destination": "/recorrido/index.html"
     }
   ],
   "headers": [

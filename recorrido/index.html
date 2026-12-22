@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Recorrido 3D de las cabañas | Aromas de Campo, Colón</title>
+<base href="/recorrido/">
+<meta name="description" content="Caminá por el parque y entrá a nuestras cabañas de tronco en Colón, Entre Ríos: recorrido 3D libre, de día, al atardecer y de noche.">
+<link rel="canonical" href="https://aromasdecampo.ar/recorrido">
+<meta property="og:title" content="Recorré nuestras cabañas en 3D"><meta property="og:description" content="Caminá por el parque y mirá la cabaña por dentro."><meta property="og:image" content="https://aromasdecampo.ar/fotos/hd/recorrido-dia.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="/logo/favicon.png">
+<meta name="theme-color" content="#17241a">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--n:#17241a;--c:#f6efe0;--m:#efa94a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--n);color:var(--c);font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#v{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}#v:active{cursor:grabbing}
+header{position:absolute;inset:0 0 auto;padding:16px 16px 40px;pointer-events:none;background:linear-gradient(#0d160f90,#0d160f00)}
+h1{font:700 clamp(24px,6vw,36px)/1 Rokkitt,Georgia,serif;margin:0}header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}header a{pointer-events:auto;color:inherit;text-decoration:none}.res{flex:none;background:var(--m);color:#1c2b1e!important;font-weight:600;font-size:15px;padding:11px 14px;border-radius:6px}@media(max-height:430px){#ayuda{padding:10px 16px}small{display:none}}header p{margin:3px 0 0;font-size:15px;min-height:1.4em}
+button{min-height:44px;padding:0 15px;border:0;border-radius:6px;background:#f6efe0;color:#1c2b1e;font:600 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--m)}:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+#pie{position:absolute;inset:auto 0 0;padding:30px 16px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(#0d160f00,#0d160fa0)}
+#pie>*{pointer-events:auto}.f{display:flex;gap:6px;flex-wrap:wrap}#sep{flex:1}
+#lug{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}#lug[hidden]{display:none}
+small{display:block;margin-top:7px;font-size:13px;color:#e4ddcc;text-shadow:0 1px 2px #000a}small a{color:var(--c)}
+#ayuda{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,calc(100% - 40px));background:#17241ae8;border-radius:10px;padding:18px 20px;pointer-events:none;transition:opacity .5s}
+#ayuda b{font:700 23px/1.1 Rokkitt,Georgia,serif;display:block;margin-bottom:8px}#ayuda dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}#ayuda dt{font-weight:600;color:var(--m)}#ayuda dd{margin:0}
+#negro{position:absolute;inset:0;background:#0b120c;opacity:0;pointer-events:none;transition:opacity .25s}
+#carga{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:16px;background:var(--n);padding:24px;transition:opacity .6s}#carga b{font:700 32px/1.05 Rokkitt,Georgia,serif}
+#ba{height:6px;width:220px;border-radius:3px;background:#f6efe02e;justify-self:center;overflow:hidden}#ba i{display:block;height:100%;width:0;background:var(--m);transition:width .2s}
+</style></head><body>
+<canvas id="v" tabindex="0" aria-label="Paseo 3D. Arrastrá para mirar, tocá el piso para caminar."></canvas>
+<header><div><h1><a href="/">Aromas de Campo</a></h1><p id="donde" aria-live="polite"></p></div><a class="res" href="/reservas.html">Precios y fechas</a></header>
+<div id="pie"><div id="lug" hidden></div><div class="f"><button data-e="dia" id="e-dia">Día</button><button data-e="tarde" id="e-tarde">Atardecer</button><button data-e="noche" id="e-noche">Noche</button><span id="sep"></span><button id="lugares" aria-expanded="false">Ir a…</button></div>
+<small>Recreación 3D hecha a partir de fotos; las medidas son aproximadas. <a href="/#fotos">Ver fotos reales</a></small></div>
+<div id="ayuda"><b>Paseá a tu gusto</b><dl id="gestos"></dl></div>
+<div id="negro"></div>
+<div id="carga"><b>Abriendo la tranquera</b><div id="ba"><i></i></div></div>
+<script src="datos.js"></script><script src="geometria.js"></script><script src="materiales.js"></script><script src="paseo.js"></script>
+</body></html>
