@@ -26,14 +26,14 @@ const inv=m=>{const a=Array.from(m),b=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];for(let 
 const SM=2048,sT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,sT);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SM,SM);
 for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
 const sF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,sF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sT,0);gl.drawBuffers([gl.NONE]);
-let W=0,H=0,ms,rs,ao,cT,dT,aT,esc=ligero?Math.min(devicePixelRatio||1,chico?1:.9):Math.min(devicePixelRatio||1,chico?1.75:1.5);if(Q.has('e'))esc=+Q.get('e');
+let W=0,H=0,ms,rs,ao,cT,dT,aT,esc=ligero?Math.min(devicePixelRatio||1,2):Math.min(devicePixelRatio||1,chico?1.75:1.5);if(Q.has('e'))esc=+Q.get('e');
 const vacio=gl.createVertexArray();
 function tam(){const w=Math.max(2,Math.round(cv.clientWidth*esc)),h=Math.max(2,Math.round(cv.clientHeight*esc));if(w==W&&h==H)return;W=cv.width=w;H=cv.height=h;
  for(const t of[cT,dT,aT])t&&gl.deleteTexture(t);for(const f of[ms,rs,ao])f&&(f.r&&f.r.forEach(r=>gl.deleteRenderbuffer(r)),gl.deleteFramebuffer(f.f));
  const tex=(f,l,w,h,m)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,l,f,w,h);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,m);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f==gl.RGBA8?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
  cT=ligero?tex(gl.RGBA8,1,W,H,gl.LINEAR):tex(gl.RGBA8,Math.floor(Math.log2(Math.max(W,H)))+1,W,H,gl.LINEAR_MIPMAP_LINEAR);dT=tex(gl.DEPTH_COMPONENT24,1,W,H,gl.NEAREST);aT=tex(gl.RGBA8,1,W>>1||1,H>>1||1,gl.LINEAR);
  const fb=()=>{const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);return f};
- const n=ligero?0:Math.min(4,gl.getParameter(gl.MAX_SAMPLES)),rb=(f,at)=>{const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,f,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,at,gl.RENDERBUFFER,r);return r};
+ const n=Math.min(ligero?2:4,gl.getParameter(gl.MAX_SAMPLES)),rb=(f,at)=>{const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,f,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,at,gl.RENDERBUFFER,r);return r};
  ms={f:fb()};ms.r=[rb(gl.RGBA8,gl.COLOR_ATTACHMENT0),rb(gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT)];
  rs={f:fb()};gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,cT,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,dT,0);
  ao={f:fb()};gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,aT,0)}
@@ -104,7 +104,7 @@ function cuadro(t){tam();const dt=Math.min(.05,(t-tAnt)/1000||.016);tAnt=t;const
  gl.bindFramebuffer(gl.FRAMEBUFFER,ao.f);gl.viewport(0,0,W>>1,H>>1);gl.useProgram(PA.p);gl.bindTexture(gl.TEXTURE_2D,dT);gl.uniform1i(PA.u('dp'),0);gl.uniformMatrix4fv(PA.u('ip'),false,inv(P));gl.uniform2f(PA.u('px'),1/W,1/H);gl.uniform1f(PA.u('fy'),P[5]);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(PC.p);gl.bindTexture(gl.TEXTURE_2D,cT);gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(PC.u('cl'),0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,aT);gl.uniform1i(PC.u('ao'),1);gl.activeTexture(gl.TEXTURE0);gl.uniform2f(PC.u('px'),1/W,1/H);gl.uniform1f(PC.u('noche'),K.no);gl.drawArrays(gl.TRIANGLES,0,3);}
  // si el teléfono no llega, baja la resolución sola
- cuadros++;if(cuadros>20&&!Q.has('e')){lento=lento*.94+(dt>.034?1:0)*.06;if(lento>.6){if(esc>(ligero?.55:.7)){esc*=.82}else if(!ligero){ligero=true;giro=false;esc=Math.min(esc,.9);W=0}lento=0;cuadros=0}}}
+ cuadros++;if(cuadros>20&&!Q.has('e')){lento=lento*.94+(dt>.034?1:0)*.06;if(lento>.6){const piso=ligero?Math.min(devicePixelRatio||1,1.5):.7;if(esc>piso){esc=Math.max(piso,esc*.85)}else if(!ligero){ligero=true;giro=false;esc=Math.min(devicePixelRatio||1,2);W=0}lento=0;cuadros=0}}}
 {const v0=+(Q.get('v')||0);if(v0>0&&v0<VI.length)vi=v0}poner(vi);ph();texto();
 // para pruebas: ?e=1&quieta
 if(Q.has('quieta')){self.foto=(k,h,l=0)=>{vi=k;poner(k);giro=false;liftQ=lift=l;hora=h;$('luz').value=h;ph();texto();cuadro(1000);gl.finish();return cv.toDataURL('image/jpeg',.9)};self.mover=(o,y,p,f)=>{ojo=o;yaw=y*rad;pit=p*rad;fov=f||70};cuadro(0)}

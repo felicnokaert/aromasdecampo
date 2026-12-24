@@ -33,7 +33,7 @@ async function ir(n,desde,mismo){const id=++ped,v=L[n],a=arch(n),b=$('barra');b.
  try{if(!T[a]){const i=await baja('chica/'+a);if(id!=ped)return;T[a]={t:tex(i),alta:false}}
   dA=dir(yaw,pit);tA=tB;tB=T[a].t;k=tA&&!quieto?0:1;if(desde&&!quieto){const g=desde;dA=dir(g[0],g[1])}
   act=n;if(!mismo){yaw=(innerWidth<innerHeight&&v.m||v.y)*R;pit=v.p*R;fov=78}panel();$('carga').style.opacity=0;setTimeout(()=>$('carga').style.display='none',500);
-  if(!T[a].alta&&!(navigator.deviceMemory&&navigator.deviceMemory<=4)){const i=await baja(a,x=>{if(id==ped)b.style.width=8+x*92+'%'});if(T[a]){const vieja=T[a].t,nu=tex(i);if(tB==vieja)tB=nu;if(tA==vieja)tA=nu;gl.deleteTexture(vieja);T[a]={t:nu,alta:true}}}
+  if(!T[a].alta){const i=await baja(a,x=>{if(id==ped)b.style.width=8+x*92+'%'});if(T[a]){const vieja=T[a].t,nu=tex(i);if(tB==vieja)tB=nu;if(tA==vieja)tA=nu;gl.deleteTexture(vieja);T[a]={t:nu,alta:true}}}
   ocupa(a);if(id==ped){b.style.width='100%';b.style.opacity=0;setTimeout(()=>{if(id==ped)b.style.width=0},450)}
  }catch(e){if(id==ped){b.style.opacity=0;$('dato').textContent='No se pudo cargar esta vista. Revisá la conexión y tocá de nuevo.';$('carga').style.display='none'}}}
 $('vistas').innerHTML=Object.keys(L).map(n=>`<button id="v-${n}">${L[n].n}</button>`).join('');
