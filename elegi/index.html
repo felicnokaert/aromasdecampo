@@ -234,7 +234,7 @@ function mes(m, clase) {
     const pts = pas ? '' : `<span class="pt">${lib.map(x => `<i class="${x ? '' : 'x'}"></i>`).join('')}</span>`;
     h += `<button data-d="${s}" class="${k.trim()}" ${pas ? 'disabled' : ''} aria-label="${fcorta(s)}${pas ? '' : n === CABS.length ? ', todas libres' : n ? ', ' + n + ' libre' : ', completo'}">${d}${pts}</button>`;
   }
-  const nom = pri.toLocaleString('es-AR', { month: 'long', year: 'numeric' });
+  const nom = A.MESES[pri.getMonth()] + ' ' + pri.getFullYear();
   return `<div class="mesx ${clase}"><div class="nom">${nom}</div><button class="nav ant" data-nav="-1" aria-label="Mes anterior" ${m <= mesDe(hoy) ? 'disabled' : ''}>‹</button><button class="nav sig" data-nav="1" aria-label="Mes siguiente" ${mesMas(m, 1) > mesDe(MAX) ? 'disabled' : ''}>›</button><div class="gr">${h}</div></div>`;
 }
 function dibujarCal() {
