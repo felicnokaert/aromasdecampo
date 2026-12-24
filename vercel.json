@@ -34,7 +34,7 @@
     },
     {
       "source": "/recorrido",
-      "destination": "/elegi/index.html"
+      "destination": "/recorrido/index.html"
     },
     {
       "source": "/elegi",
@@ -65,6 +65,16 @@
     {
       "source": "/opina",
       "destination": "https://search.google.com/local/writereview?placeid=ChIJn7-yVu8trpURfWGnk6a6PHQ",
+      "permanent": false
+    },
+    {
+      "source": "/recorrido",
+      "destination": "/elegi",
+      "permanent": false
+    },
+    {
+      "source": "/recorrido/",
+      "destination": "/elegi",
       "permanent": false
     }
   ]
