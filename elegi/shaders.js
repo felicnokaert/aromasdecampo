@@ -111,3 +111,8 @@ precision highp float;in vec2 q;out vec4 o;uniform sampler2D cl,ao;uniform vec2 
 void main(){vec3 c=textureLod(cl,q,0.).rgb;float a=0.;for(int x=-2;x<2;x++)for(int y=-2;y<2;y++)a+=texture(ao,q+(vec2(x,y)+.5)*px*2.).r;a/=16.;c*=mix(1.,a,.85);
  vec3 b=vec3(0);for(int i=3;i<7;i++){vec3 t=textureLod(cl,q,float(i)).rgb;b+=max(t-.62,0.);}c+=b*vec3(.2,.16,.1)*(1.+noche*1.4);
  vec2 e=q-.5;c*=1.-dot(e,e)*.42;c=mix(c,c*c*(3.-2.*c),.22);o=vec4(c,1);}`;
+
+// versión liviana para celulares de gama baja: sin oclusión ni brillo
+const FCL=`#version 300 es
+precision highp float;in vec2 q;out vec4 o;uniform sampler2D cl;
+void main(){vec3 c=texture(cl,q).rgb;vec2 e=q-.5;c*=1.-dot(e,e)*.42;c=mix(c,c*c*(3.-2.*c),.22);o=vec4(c,1);}`;
