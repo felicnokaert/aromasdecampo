@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<base href="/elegi/">
+<meta name="robots" content="noindex">
+<title>Recorrido 360 Aromas de Campo</title>
+<meta name="claude:search" content="Recorrido virtual 360 de las cabañas de tronco Aromas de Campo, en Colón, Entre Ríos. Se mira alrededor arrastrando y se pasa de la galería al living, la cocina, el dormitorio, la parrilla y la pileta, de día y de noche. Incluye una maqueta 3D que se gira. Tour virtual, visita 360, render.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--n:#17241a;--c:#f6efe0;--m:#efa94a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--n);color:var(--c);font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+#v{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}#v:active{cursor:grabbing}
+header{position:absolute;inset:0 0 auto;padding:16px 18px 44px;pointer-events:none;background:linear-gradient(#0d160fa8,#0d160f00)}
+h1{font:700 clamp(26px,6vw,40px)/1 Rokkitt,Georgia,serif;margin:0}
+header p{margin:4px 0 0;font-size:15px}
+button,.bt{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f6efe0;color:#1c2b1e;font:600 16px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--m)}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+#p{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#p button{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;padding:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:none;color:var(--c);overflow:visible}
+#p i{position:absolute;left:2px;top:2px;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:#f6efe03d;box-shadow:0 0 0 1px #0006,0 2px 10px #0007}
+#p i::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
+#p span{position:absolute;left:28px;top:60px;transform:translateX(-50%);white-space:nowrap;background:#17241ad9;padding:3px 10px;border-radius:5px;font-size:15px}
+#panel{position:absolute;inset:auto 0 0;padding:48px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0d160f00,#0d160fd8 42%);pointer-events:none}
+#panel>*{pointer-events:auto}
+#dato{margin:0 18px 10px;max-width:560px;text-shadow:0 1px 3px #000a}#dato b{font:700 22px/1.1 Rokkitt,Georgia,serif;display:block}
+.fila{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 10px;scrollbar-width:none}.fila::-webkit-scrollbar{display:none}
+small{display:block;padding:0 18px;font-size:13px;color:#d9d3c3}small a{color:var(--c)}
+#barra{position:absolute;left:0;top:0;height:4px;width:0;background:var(--m);transition:width .2s,opacity .4s}
+#carga{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--n);padding:24px;transition:opacity .5s}
+#carga b{font:700 32px/1.05 Rokkitt,Georgia,serif}
+#maq{position:absolute;inset:0;background:var(--n)}#maq[hidden]{display:none}#maq iframe{width:100%;height:100%;border:0;display:block}#maq button{position:absolute;right:16px;top:16px}
+</style></head><body>
+<canvas id="v" tabindex="0" aria-label="Vista 360. Arrastrá para mirar alrededor."></canvas>
+<div id="p"></div>
+<header><h1>Aromas de Campo</h1><p>Recorrido 360, Colón, Entre Ríos</p></header>
+<div id="panel"><p id="dato" aria-live="polite"></p>
+<nav class="fila" id="vistas" aria-label="Lugares"></nav>
+<div class="fila"><button id="noche" aria-pressed="false">Ver de noche</button><button id="verm">Maqueta 3D</button></div>
+<small>Recreación 3D hecha con fotos y la escala del mapa. No son fotografías.</small></div>
+<div id="barra"></div>
+<div id="maq" hidden></div>
+<div id="carga"><b>Abriendo la tranquera</b></div>
+<script src="recorrido.js"></script>
+</body></html>

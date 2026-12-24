@@ -35,6 +35,10 @@
     {
       "source": "/recorrido",
       "destination": "/recorrido/index.html"
+    },
+    {
+      "source": "/elegi",
+      "destination": "/elegi/index.html"
     }
   ],
   "headers": [

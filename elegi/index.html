@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/elegi/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegí tu cabaña en 3D — Aromas de Campo</title>
+<meta name="description" content="Recorré el complejo en una maqueta 3D, elegí tu cabaña de troncos en Colón, Entre Ríos, mirá la disponibilidad y reservá directo, sin comisión.">
+<link rel="canonical" href="https://aromasdecampo.ar/elegi">
+<meta property="og:title" content="Elegí tu cabaña en 3D — Aromas de Campo">
+<meta property="og:description" content="Maqueta 3D del complejo, recorrido 360 de cada cabaña y reserva directa.">
+<meta property="og:image" content="https://aromasdecampo.ar/fotos/hd/recorrido-dia.jpg">
+<link rel="icon" type="image/png" href="/logo/favicon-dark.png">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2EADB,#151a12);--ink:light-dark(#221F1A,#efe6d6);--soft:light-dark(#6b6357,#b5ab99);--card:light-dark(#fffaf1,#20281b);--line:light-dark(#e0d4bf,#34402c);--monte:#24301F;--sol:#D2662A;--sol2:light-dark(#A9491A,#f08a4f);--libre:light-dark(#3d7a2f,#8ccf6f);--ocup:light-dark(#9a8f80,#6d685f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--sol);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+@media(min-width:700px){.wrap{padding:0 24px}}
+header{background:var(--monte);color:#F2EADB}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+header img{height:36px;width:auto}
+header .tag{margin-left:auto;font-size:13px;background:#ffffff1f;border-radius:99px;padding:4px 10px}
+.hero{background:var(--monte);color:#F2EADB;padding:4px 0 14px}
+.hero .tit{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:10px}
+.hero h1{font-size:clamp(28px,5.5vw,44px)}
+.hero p{margin:0;color:#d9cfbd;font-size:15px}
+.escena{position:relative;border-radius:16px;overflow:hidden;background:#17241a;height:min(70vh,600px)}
+@media(min-width:900px){.escena{height:min(76vh,680px)}}
+.escena iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.escena .pista{position:absolute;left:12px;top:12px;font-size:13px;font-weight:600;color:#fffaf1;background:#17241ad0;border-radius:99px;padding:6px 12px;pointer-events:none}
+.escena .agr{position:absolute;right:12px;top:12px;border:0;border-radius:99px;min-height:44px;padding:0 16px;background:#fffaf1;color:#24301F;font-weight:600}
+.cuando{padding:20px 0 6px}
+.cuando .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px}
+.cuando h2{font-size:30px}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.ley span{display:inline-flex;align-items:center;gap:5px}
+.pt{display:inline-flex;gap:2px}.pt i{width:7px;height:7px;border-radius:50%;background:var(--libre)}.pt i.x{background:var(--line)}
+.cal2{display:grid;gap:18px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+@media(min-width:760px){.cal2{grid-template-columns:1fr 1fr;padding:16px 20px}}
+.mesx{position:relative}
+.mesx .nom{display:flex;justify-content:center;align-items:center;min-height:44px;font-weight:700;text-transform:capitalize;font-size:17px}
+.nav{position:absolute;top:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.nav.ant{left:0}.nav.sig{right:0}
+.nav[disabled]{opacity:.35;cursor:default}
+@media(min-width:760px){.mesx.b .nav.ant,.mesx.a .nav.sig{display:none}}
+@media(max-width:759px){.mesx.b{display:none}}
+.gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin-top:6px}
+.gr small{font-size:12px;color:var(--soft);padding-bottom:2px}
+.gr button{position:relative;min-height:48px;border:0;border-radius:10px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:600}
+.gr button .pt i{width:5px;height:5px}
+.gr button:hover:not([disabled]){background:var(--bg)}
+.gr button.lleno{color:var(--ocup);text-decoration:line-through;font-weight:400}
+.gr button[disabled]{color:var(--ocup);opacity:.45;cursor:default}
+.gr button.en{background:color-mix(in srgb,var(--sol) 20%,transparent);border-radius:0}
+.gr button.ini,.gr button.fin{background:var(--sol);color:#fff}
+.gr button.ini{border-radius:10px 0 0 10px}.gr button.fin{border-radius:0 10px 10px 0}
+.gr button.ini.solo{border-radius:10px}
+.gr button.ini .pt i,.gr button.fin .pt i{background:#fff}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}
+.rango{display:flex;align-items:center;gap:10px;font-weight:600}
+.rango div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;line-height:1.25}
+.rango small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.paso{display:flex;align-items:center;gap:6px}
+.paso span{font-size:14px;color:var(--soft)}
+.paso button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.paso b{min-width:22px;text-align:center;font-size:18px}
+.aviso{font-size:14px;color:var(--sol2);margin:8px 0 0;min-height:1.5em}
+.lista{padding:14px 0 8px}
+.lista h2{font-size:24px}
+.lista>p{margin:2px 0 10px;color:var(--soft);font-size:15px}
+.filas{display:grid;gap:10px}
+@media(min-width:760px){.filas{grid-template-columns:1fr 1fr}}
+.fila{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left}
+.fila img{width:110px;height:110px;object-fit:cover;border-radius:10px;display:block}
+.fila h3{font-size:24px}
+.fila p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.fila .est{font-weight:600;color:var(--libre)}.fila .est.x{color:var(--ocup)}
+.fila .pr{color:var(--ink);font-weight:700;font-size:16px}
+footer{border-top:1px solid var(--line);margin-top:16px;padding:14px 0 36px;color:var(--soft);font-size:13px}
+/* ficha */
+.velo{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;z-index:11;transform:translateY(105%);transition:transform .25s;padding-bottom:20px}
+.hoja.on{transform:none}
+@media(min-width:900px){.velo.on{background:#0004}.hoja{left:auto;top:0;width:460px;max-height:none;border-radius:20px 0 0 20px;transform:translateX(105%)}.hoja.on{transform:none}}
+.cerrar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);z-index:2}
+.cerrar button{border:0;background:var(--card);border-radius:99px;min-height:44px;padding:0 14px}
+.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:0 12px}
+.galeria img{flex:none;width:84%;max-width:380px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.cuerpo{padding:12px 16px 0}
+.cuerpo h2{font-size:36px}
+.sub{color:var(--soft);margin:4px 0 0;font-size:15px}
+.estado{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.estado b{font-size:22px}
+.estado .ok{color:var(--libre);font-weight:600}.estado .mal{color:var(--sol2);font-weight:600}
+.estado .cambiar{border:0;background:none;padding:0;color:var(--sol2);font-weight:600;text-decoration:underline;margin-left:6px}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 12px}
+.btn.pri{background:var(--sol);border-color:var(--sol);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.equipo{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.equipo li{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+form{display:grid;gap:12px;margin-top:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input[type=text],input[type=tel]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px}
+.pagos{display:grid;gap:8px}
+.pagos label{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-size:15px}
+.pagos input{width:20px;height:20px;accent-color:var(--sol)}
+.resumen{display:grid;grid-template-columns:1fr auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.resumen .t{font-weight:700;font-size:18px}
+.nota{background:color-mix(in srgb,var(--sol) 14%,var(--card));border-radius:12px;padding:10px 12px;font-size:14px}
+.err{color:var(--sol2);font-size:14px;margin:0}
+.leyenda{font-size:13px;color:var(--soft);margin:8px 0 0}
+.listo{text-align:center;padding:10px 0}.listo h2{font-size:32px}
+.capa{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:none;flex-direction:column}
+.capa.on{display:flex}
+.capa .top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.capa .top button{border:0;border-radius:99px;min-height:44px;padding:0 16px;background:#fff2;color:#fff}
+.capa iframe{flex:1;width:100%;border:0;background:#17241a}
+@media(prefers-reduced-motion:reduce){.hoja,.velo{transition:none}}
+
+.cargando{color:var(--soft);font-size:15px;padding:12px 0}
+header a{color:inherit;text-decoration:none;display:flex;align-items:center}
+header .tag{text-decoration:none;color:#F2EADB}
+.estado .urg{display:block;margin-top:6px;font-size:14px;color:var(--sol2)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/" aria-label="Aromas de Campo, inicio"><img src="/logo/aromas-blanco.png" alt="Aromas de Campo"></a><a class="tag" href="/reservar">Reservar sin 3D</a></div></header>
+<section class="hero"><div class="wrap">
+  <div class="tit"><h1>Elegí tu cabaña</h1><p>Colón, Entre Ríos · reservá directo, sin comisión de Airbnb ni Booking</p></div>
+  <div class="escena">
+    <iframe id="maq3d" src="maqueta.html?embed&v=0" title="Maqueta 3D del complejo. Arrastrá para girar y tocá una cabaña para verla."></iframe>
+    <span class="pista">Tocá una cabaña</span>
+    <button class="agr" id="agrandar">Pantalla completa</button>
+  </div>
+</div></section>
+<main class="wrap">
+  <section class="cuando" id="cuando">
+    <div class="cab"><h2>¿Cuándo venís?</h2><div class="ley"><span><span class="pt"><i></i><i></i></span> las dos libres</span><span><span class="pt"><i></i><i class="x"></i></span> una libre</span><span><s>12</s> completo</span></div></div>
+    <div class="cal2" id="cal"><p class="cargando">Cargando la disponibilidad…</p></div>
+    <div class="barra">
+      <div class="rango" id="rango"></div>
+      <div class="paso"><span>Personas</span><button id="p-" aria-label="Una persona menos">−</button><b id="personas"></b><button id="p+" aria-label="Una persona más">+</button></div>
+    </div>
+    <p class="aviso" id="aviso" aria-live="polite"></p>
+  </section>
+  <section class="lista">
+    <h2>O elegí de la lista</h2>
+    <p id="cuantas"></p>
+    <div class="filas" id="filas"></div>
+  </section>
+</main>
+<footer><div class="wrap">La maqueta y el recorrido 360 son recreaciones 3D hechas con fotos y medidas estimadas, no fotografías. Precios y disponibilidad en vivo. <a href="/">Volver al inicio</a></div></footer>
+
+<div class="velo" id="velo"></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="h-tit"></div>
+<div class="capa" id="capa" role="dialog" aria-modal="true" aria-labelledby="c-tit">
+  <div class="top"><b id="c-tit"></b><button id="c-cerrar">Cerrar</button></div>
+  <iframe id="c-frame" title="Vista 3D" allow="fullscreen"></iframe>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/aromas.js"></script>
+<script>
+(() => {
+const A = window.Aromas, db = window.db;
+const $ = i => document.getElementById(i);
+// datos que no están en la base: fotos de cada cabaña, dónde queda y punto de vista en la maqueta
+const EXTRA = {
+  olivia: { vista3d: 1, r360: 'frente', donde: 'La primera de la izquierda. Parrilla al costado, junto a los árboles.',
+    fotos: ['/fotos/cabana-2.jpg', '/fotos/hd/cabana_frente.jpg', '/fotos/hd/living_cocina.jpg', '/fotos/hd/cocina.jpg', '/fotos/hd/dormitorio1.jpg', '/fotos/hd/mate.jpg'] },
+  sofia: { vista3d: 2, r360: 'sofia', donde: 'La del medio. Parrilla al frente, pasando el camino.',
+    fotos: ['/fotos/cabana-1.jpg', '/fotos/hd/dormitorio2.jpg', '/fotos/hd/pileta_atardecer.jpg', '/fotos/hd/pileta_dia.jpg'] }
+};
+const CAP = 4, MESES = 12;
+const hoy = A.hoy(), mesDe = s => s.slice(0, 7);
+const mesMas = (m, n) => A.iso(new Date(+m.slice(0, 4), +m.slice(5) - 1 + n, 1)).slice(0, 7);
+const DS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const fcorta = s => { const d = A.fecha(s); return DS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const MAX = A.sumar(hoy, 31 * MESES);
+
+let CABS = [], dias = {}, cotiz = {}, pedido = 0;
+let E = { cab: null, ent: null, noc: 3, per: 2, mes: mesDe(hoy), sel: null };
+const libre = (id, f) => { const d = (dias[id] || {})[f]; return !!(d && d.libre); };
+const rangoLibre = (id, a, b) => { for (let f = a; f < b; f = A.sumar(f, 1)) if (!libre(id, f)) return false; return true; };
+
+// primeras fechas con las dos (o alguna) libres para 3 noches
+function primeraFecha() {
+  for (const n of [CABS.length, 1]) for (let i = 0; i < 120; i++) {
+    const f = A.sumar(hoy, i); if (CABS.filter(c => rangoLibre(c.id, f, A.sumar(f, 3))).length >= n) return f;
+  }
+  return hoy;
+}
+
+async function cotizarTodas() {
+  const id = ++pedido, sal = A.sumar(E.ent, E.noc);
+  const r = await Promise.all(CABS.map(c => db.rpc('cotizar', { p_cabana: c.id, p_entrada: E.ent, p_salida: sal, p_personas: E.per })));
+  if (id !== pedido) return;
+  r.forEach((x, i) => cotiz[CABS[i].id] = x.error ? { ok: false, error: 'No pudimos calcular el precio. Probá de nuevo.' } : x.data);
+  dibujarLista(); if (E.cab) dibujarHoja(); avisarMaqueta();
+  const n = CABS.filter(c => cotiz[c.id] && cotiz[c.id].ok).length;
+  $('aviso').textContent = E.sel ? 'Ahora tocá el día de salida.' : n ? '' : ((cotiz[CABS[0].id] || {}).error || '');
+}
+const q = c => cotiz[c.id] || { ok: false };
+
+/* maqueta 3D */
+const maq = $('maq3d');
+function avisarMaqueta() { const est = {}; CABS.forEach(c => est[c.slug] = q(c).ok ? 'libre' : 'ocup'); maq.contentWindow && maq.contentWindow.postMessage({ estados: est }, location.origin); }
+addEventListener('message', e => {
+  const d = e.data; if (e.origin !== location.origin || !d || typeof d !== 'object') return;
+  if (e.source === maq.contentWindow || e.source === $('c-frame').contentWindow) {
+    if (d.listo) avisarMaqueta();
+    if (typeof d.cab === 'string') { const c = CABS.find(x => x.slug === d.cab); if (c) { if (e.source !== maq.contentWindow) cerrarCapa(); abrir(c.id, true); } }
+  }
+});
+$('agrandar').onclick = () => abrirCapa('Maqueta 3D del complejo', 'maqueta.html?v=0');
+
+/* calendario */
+function mes(m, clase) {
+  const [a, mm] = m.split('-').map(Number), pri = new Date(a, mm - 1, 1), nd = new Date(a, mm, 0).getDate(), sal = A.sumar(E.ent, E.noc);
+  let h = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(x => `<small>${x}</small>`).join('');
+  for (let i = 0; i < (pri.getDay() + 6) % 7; i++) h += '<span></span>';
+  for (let d = 1; d <= nd; d++) {
+    const s = A.iso(new Date(a, mm - 1, d)), pas = s < hoy || s >= MAX, lib = CABS.map(c => libre(c.id, s)), n = lib.filter(Boolean).length;
+    let k = pas ? '' : n === 0 ? 'lleno' : '';
+    if (!pas) { if (E.sel) { if (s === E.sel) k += ' ini solo'; } else { if (s === E.ent) k += ' ini'; else if (s === sal) k += ' fin'; else if (s > E.ent && s < sal) k += ' en'; } }
+    const pts = pas ? '' : `<span class="pt">${lib.map(x => `<i class="${x ? '' : 'x'}"></i>`).join('')}</span>`;
+    h += `<button data-d="${s}" class="${k.trim()}" ${pas ? 'disabled' : ''} aria-label="${fcorta(s)}${pas ? '' : n === CABS.length ? ', todas libres' : n ? ', ' + n + ' libre' : ', completo'}">${d}${pts}</button>`;
+  }
+  const nom = pri.toLocaleString('es-AR', { month: 'long', year: 'numeric' });
+  return `<div class="mesx ${clase}"><div class="nom">${nom}</div><button class="nav ant" data-nav="-1" aria-label="Mes anterior" ${m <= mesDe(hoy) ? 'disabled' : ''}>‹</button><button class="nav sig" data-nav="1" aria-label="Mes siguiente" ${mesMas(m, 1) > mesDe(MAX) ? 'disabled' : ''}>›</button><div class="gr">${h}</div></div>`;
+}
+function dibujarCal() {
+  $('cal').innerHTML = mes(E.mes, 'a') + mes(mesMas(E.mes, 1), 'b');
+  const sal = A.sumar(E.ent, E.noc);
+  $('rango').innerHTML = E.sel ? `<div><small>Llegada</small>${fcorta(E.sel)}</div><span>→</span><div><small>Salida</small>Tocá el día</div>` : `<div><small>Llegada</small>${fcorta(E.ent)}</div><span>→</span><div><small>Salida</small>${fcorta(sal)}</div><span>${plural(E.noc, 'noche', 'noches')}</span>`;
+  $('personas').textContent = E.per;
+}
+$('cal').addEventListener('click', e => {
+  const nv = e.target.closest('[data-nav]'); if (nv) { if (!nv.disabled) { E.mes = mesMas(E.mes, +nv.dataset.nav); dibujarCal(); } return; }
+  const b = e.target.closest('[data-d]'); if (!b || b.disabled) return; const s = b.dataset.d;
+  if (!E.sel || s <= E.sel) { if (CABS.every(c => !libre(c.id, s))) { $('aviso').textContent = 'Ese día está completo. Elegí otro para llegar.'; return; } E.sel = s; A.track('calendario', '3D'); dibujarCal(); $('aviso').textContent = 'Ahora tocá el día de salida.'; return; }
+  E.ent = E.sel; E.noc = Math.min(30, A.noches(E.sel, s)); E.sel = null; todo();
+});
+$('p-').onclick = () => { E.per = Math.max(1, E.per - 1); todo(); };
+$('p+').onclick = () => { E.per = Math.min(CAP, E.per + 1); todo(); };
+
+/* lista tradicional */
+function dibujarLista() {
+  const n = CABS.filter(c => q(c).ok).length;
+  $('cuantas').textContent = (n === 0 ? 'Ninguna cabaña libre' : n === 1 ? '1 cabaña libre' : n + ' cabañas libres') + ` del ${fcorta(E.ent)} al ${fcorta(A.sumar(E.ent, E.noc))}, para ${plural(E.per, 'persona', 'personas')}.`;
+  $('filas').innerHTML = CABS.map(c => { const x = q(c); return `<button class="fila" data-cab="${c.id}"><img src="${A.esc(c.fotos[0])}" alt="" loading="lazy"><div><h3>${A.esc(c.nombre)}</h3><p>Hasta ${c.capacidad || 4} personas · 1 dormitorio</p><p class="est ${x.ok ? '' : 'x'}">${x.ok ? 'Libre esas fechas' : A.esc(x.error || 'Calculando…')}</p>${x.ok ? `<p class="pr">${A.pesos(x.total)} en total</p>` : ''}</div></button>`; }).join('');
+}
+$('filas').addEventListener('click', e => { const b = e.target.closest('[data-cab]'); if (b) abrir(+b.dataset.cab); });
+
+/* ficha */
+function abrir(id, desde3d) {
+  E.cab = id; const c = CABS.find(x => x.id === id);
+  if (!desde3d && c && maq.contentWindow) maq.contentWindow.postMessage({ ver: c.vista3d }, location.origin);
+  A.track('cabana_3d', c ? c.nombre : '');
+  $('velo').classList.add('on'); $('hoja').classList.add('on'); dibujarHoja(); $('hoja').scrollTop = 0; setTimeout(() => $('h-cerrar') && $('h-cerrar').focus(), 50);
+}
+function cerrar() { E.cab = null; $('velo').classList.remove('on'); $('hoja').classList.remove('on'); }
+$('velo').onclick = cerrar;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('capa').classList.contains('on')) cerrarCapa(); else if (E.cab) cerrar(); } });
+
+function dibujarHoja() {
+  const c = CABS.find(x => x.id === E.cab); if (!c) return;
+  const x = q(c), sal = A.sumar(E.ent, E.noc);
+  const fechas = `${fcorta(E.ent)} → ${fcorta(sal)} · ${plural(E.noc, 'noche', 'noches')} · ${plural(E.per, 'persona', 'personas')}`;
+  const equipo = Array.isArray(c.equipamiento) ? c.equipamiento : [];
+  const link = `/reservar?cabana=${encodeURIComponent(c.slug)}&entrada=${E.ent}&salida=${sal}&personas=${E.per}`;
+  $('hoja').innerHTML = `<div class="cerrar"><span></span><button id="h-cerrar">Cerrar</button></div>
+    <div class="galeria" aria-label="Fotos de ${A.esc(c.nombre)}">${c.fotos.map((f, i) => `<img src="${A.esc(f)}" alt="${A.esc(c.nombre)}, foto ${i + 1}" loading="lazy">`).join('')}</div>
+    <div class="cuerpo"><h2 id="h-tit">${A.esc(c.nombre)}</h2><p class="sub">${A.esc(c.descripcion || 'Cabaña de troncos · hasta 4 personas · 1 dormitorio.')} ${A.esc(c.donde)}</p>
+    <div class="estado">${x.ok ? `<span class="ok">Libre</span> · ${fechas}<button class="cambiar" id="h-fechas">Cambiar</button><br><b>${A.pesos(x.total)}</b> en total · seña ${A.pesos(x.sena)}${x.consultas > 0 ? `<span class="urg">Hay ${x.consultas === 1 ? 'otra consulta' : x.consultas + ' consultas más'} por estas fechas.</span>` : ''}` : `<span class="mal">${A.esc(x.error || 'Calculando…')}</span><br>${fechas}<button class="cambiar" id="h-fechas">Cambiar fechas</button>`}</div>
+    <div class="acciones"><button class="btn" id="h-360">Recorrido 360°</button>${x.ok ? `<a class="btn pri" id="h-reservar" href="${link}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Reservar</a>` : `<button class="btn pri" disabled>Reservar</button>`}</div>
+    ${equipo.length ? `<ul class="equipo">${equipo.map(e => `<li>${A.esc(e)}</li>`).join('')}</ul>` : ''}</div>`;
+  $('h-360').onclick = () => abrirCapa(c.nombre + ' en 360°', 'recorrido.html#' + c.r360);
+  $('h-fechas').onclick = () => { cerrar(); $('cuando').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  if ($('h-reservar')) $('h-reservar').onclick = () => A.track('reservar_3d', c.nombre);
+  $('h-cerrar').onclick = cerrar;
+}
+
+/* pantalla completa */
+function abrirCapa(tit, src) { $('c-tit').textContent = tit; $('c-frame').title = tit; $('c-frame').src = src; $('capa').classList.add('on'); $('c-cerrar').focus(); }
+function cerrarCapa() { $('capa').classList.remove('on'); $('c-frame').src = 'about:blank'; }
+$('c-cerrar').onclick = cerrarCapa;
+
+function todo() { dibujarCal(); dibujarLista(); if (E.cab) dibujarHoja(); cotizarTodas(); }
+
+async function iniciar() {
+  A.escucharWhatsApp();
+  if (!db) { $('cal').innerHTML = '<p class="cargando">No pudimos cargar la disponibilidad. Probá <a href="/reservar">reservar desde acá</a>.</p>'; return; }
+  A.track('visita', 'elegi');
+  const [c, cal] = await Promise.all([
+    db.from('cabanas').select('*').eq('activa', true).order('orden'),
+    db.rpc('calendario_publico', { p_desde: hoy, p_hasta: MAX })
+  ]);
+  if (c.error || cal.error) { $('cal').innerHTML = '<p class="cargando">No pudimos cargar la disponibilidad. Probá de nuevo en un rato o <a href="/reservar">reservá desde acá</a>.</p>'; return; }
+  CABS = c.data.filter(x => EXTRA[x.slug]).map(x => Object.assign({}, x, EXTRA[x.slug]));
+  CABS.forEach(x => { if (x.foto && !x.fotos.includes('/' + x.foto)) x.fotos[0] = A.foto(x.foto).startsWith('fotos/') ? '/' + x.foto : A.foto(x.foto); });
+  cal.data.forEach(d => { (dias[d.cabana_id] ||= {})[d.fecha] = d; });
+  E.ent = primeraFecha(); E.mes = mesDe(E.ent);
+  todo();
+}
+iniciar();
+})();
+</script>
+</body>
+</html>

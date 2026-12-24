@@ -332,8 +332,18 @@
     const elegida = estado.cabanas.find(x => x.slug === pedida) || estado.cabanas[0];
     estado.cab = elegida ? elegida.id : null;
     const h = A.fecha(hoy); estado.mesBase = new Date(h.getFullYear(), h.getMonth(), 1);
+    // Llegada desde la maqueta 3D (/elegi): ?cabana=...&entrada=AAAA-MM-DD&salida=AAAA-MM-DD&personas=N
+    const qp = new URLSearchParams(location.search), pe = qp.get('entrada'), ps = qp.get('salida'), pp = Number(qp.get('personas'));
+    if (pp >= 1 && pp <= 4) estado.personas = pp;
+    const esFecha = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+    if (estado.cab && esFecha(pe) && esFecha(ps) && pe >= hoy && ps > pe && rangoLibre(pe, ps)) {
+      estado.entrada = pe; estado.salida = ps;
+      const e = A.fecha(pe); estado.mesBase = new Date(e.getFullYear(), e.getMonth(), 1);
+    }
 
     pintarCabanas(); pintarCalendario(); pintarInfo(); pintarResumen(); pintarFaq(f.data || []); refrescarLinksWA();
+    $('personas').querySelectorAll('button').forEach(b => { b.classList.toggle('act', Number(b.dataset.p) === estado.personas); if (Number(b.dataset.p) === estado.personas) $('pers-txt').textContent = b.textContent; });
+    if (estado.salida) cotizar();
     $('personas').querySelectorAll('button').forEach(b => {
       b.setAttribute('aria-checked', b.classList.contains('act'));
       b.onclick = () => {

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<base href="/elegi/">
+<meta name="robots" content="noindex">
+<title>Maqueta 3D</title>
+<meta name="claude:search" content="Recorrido 3D interactivo de una cabaña de troncos en Colón, Entre Ríos. Se gira alrededor, se entra al living, la cocina y el dormitorio, se levanta el techo y se cambia la hora del día. Tour virtual, maqueta 3D, visita 360.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--n:#17241a;--c:#f6efe0;--m:#efa94a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--n);color:var(--c);font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+#v{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+#v:active{cursor:grabbing}
+header{position:absolute;left:0;right:0;top:0;padding:16px 18px 40px;pointer-events:none;background:linear-gradient(#0d160fb0,#0d160f00)}
+h1{font:700 clamp(28px,6vw,42px)/1 Rokkitt,Georgia,serif;margin:0}
+header p{margin:4px 0 0;font-size:15px}
+#carga{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--n);transition:opacity .6s;padding:24px}
+#carga b{font:700 34px/1.05 Rokkitt,Georgia,serif}
+#negro{position:absolute;inset:0;background:#0b120c;opacity:0;pointer-events:none;transition:opacity .22s}
+#panel{position:absolute;left:0;right:0;bottom:0;padding:44px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0d160f00,#0d160fd8 38%)}
+#dato{margin:0 18px 10px;max-width:560px;min-height:0;text-shadow:0 1px 3px #000a}
+#dato b{font:700 22px/1.1 Rokkitt,Georgia,serif;display:block}
+#vistas{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 10px;scrollbar-width:none}
+#vistas::-webkit-scrollbar{display:none}
+button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f6efe0;color:#1c2b1e;font:600 16px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--m)}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+#pie{display:flex;gap:4px 14px;align-items:center;padding:0 18px;flex-wrap:wrap}
+#pie label{flex:1 1 150px;display:flex;gap:12px;align-items:center;max-width:460px}
+#hora{width:60px;flex:none}
+input{flex:1;height:44px;margin:0;background:none;accent-color:var(--m)}
+small{flex-basis:100%;font-size:13px;color:#d9d3c3}
+small a{color:var(--c)}
+@media(min-width:900px){small{flex:1;text-align:right}}
+html.embed header,html.embed #dato,html.embed small{display:none}
+html.embed #panel{padding-top:26px}
+html.embed #pie{gap:4px 10px}
+#etq{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
+html.enmarco #etq{display:block}
+#etq button{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;padding:6px 12px 6px 10px;border-radius:99px;background:#fffaf1;color:#221F1A;font:700 15px/1.15 "Hanken Grotesk",system-ui,sans-serif;box-shadow:0 3px 12px #0007;display:flex;align-items:center;gap:7px;white-space:nowrap;visibility:hidden}
+#etq button::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fffaf1}
+#etq button i{width:10px;height:10px;border-radius:50%;background:#3d7a2f;flex:none}
+#etq button small{font-weight:600;font-size:12px;color:#3d7a2f}
+#etq button.ocup i{background:#8a8070}#etq button.ocup small{color:#6f675b}
+#etq button.off{background:#e9e1d2;color:#5a5346;pointer-events:none}#etq button.off i{background:#b5ab99}#etq button.off small{color:#6f675b}#etq button.off::after{border-top-color:#e9e1d2}
+</style>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('embed');
+addEventListener('message',e=>{if(e.source===parent&&e.data&&typeof e.data.ver==='number'&&self.verVista)self.verVista(e.data.ver)});</script>
+</head><body>
+<canvas id="v" tabindex="0" aria-label="Vista 3D de la cabaña. Arrastrá para girar."></canvas>
+<header><h1>Maqueta 3D</h1><p>Las cabañas a escala</p></header>
+<div id="panel">
+<p id="dato" aria-live="polite"></p>
+<nav id="vistas" aria-label="Lugares"></nav>
+<div id="pie"><button id="techo" aria-pressed="false">Levantar el techo</button>
+<label for="luz"><span id="hora">11:00</span><input id="luz" type="range" min="7" max="22" step="0.05" value="16.6" aria-label="Hora del día"></label>
+<small>Medidas estimadas con la escala del mapa.</small></div>
+</div>
+<div id="etq" aria-label="Cabañas"></div>
+<div id="negro"></div>
+<div id="carga"><b>Armando la cabaña,<br>tronco por tronco</b></div>
+<script src="geometria.js"></script>
+<script src="shaders.js"></script>
+<script src="app.js"></script>
+<script>
+{
+if(parent!==self){document.documentElement.classList.add('enmarco');
+const ET=[{k:'olivia',n:'Olivia',p:[.3,3.9,-.7]},{k:'sofia',n:'Sofía',p:[10.4,4.2,-.6]},{k:'emma',n:'Emma',p:[22.1,4.2,.5],off:1}];
+let est={olivia:'libre',sofia:'libre'};
+const box=document.getElementById('etq'),cv=document.getElementById('v');
+const pinta=()=>{box.innerHTML=ET.map(e=>{const k=e.off?'off':est[e.k]||'libre';return `<button data-k="${e.k}" class="${k}" ${e.off?'tabindex="-1" aria-disabled="true"':''} aria-label="${e.n}, ${e.off?'todavía no habilitada':k==='libre'?'libre esas fechas':'ocupada esas fechas'}"><i></i>${e.n}<small>${e.off?'Todavía no':k==='libre'?'Libre':'Ocupada'}</small></button>`}).join('')};
+pinta();
+const proy=p=>{const M=self.VPm;if(!M)return null;const x=M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12],y=M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13],w=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];if(w<.2)return null;const r=cv.getBoundingClientRect();return[r.left+(x/w*.5+.5)*r.width,r.top+(1-(y/w*.5+.5))*r.height]};
+const pos={};
+const mueve=()=>{for(const b of box.children){const e=ET.find(x=>x.k===b.dataset.k),q=proy(e.p);if(!q||q[0]<-60||q[0]>innerWidth+60||q[1]<-20||q[1]>innerHeight){b.style.visibility='hidden';delete pos[e.k];continue}pos[e.k]=q;b.style.visibility='visible';b.style.transform=`translate(${(q[0]-b.offsetWidth/2).toFixed(1)}px,${(q[1]-b.offsetHeight-8).toFixed(1)}px)`}requestAnimationFrame(mueve)};
+requestAnimationFrame(mueve);
+const elegir=k=>{if(k&&k!=='emma')parent.postMessage({cab:k},location.origin)};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.k)});
+let t0=null;
+cv.addEventListener('pointerdown',e=>{t0={x:e.clientX,y:e.clientY,t:performance.now()}});
+cv.addEventListener('pointerup',e=>{if(!t0)return;const m=Math.hypot(e.clientX-t0.x,e.clientY-t0.y),dt=performance.now()-t0.t;t0=null;if(m>8||dt>450)return;
+  let mej=null,dm=90;for(const[k,q]of Object.entries(pos)){if(k==='emma')continue;const d=Math.hypot(e.clientX-q[0],e.clientY-(q[1]+40));if(d<dm){dm=d;mej=k}}elegir(mej)});
+addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if(e.data.estados){est=e.data.estados;pinta()}});
+parent.postMessage({listo:true},location.origin);
+}
+}
+</script>
+</body></html>
