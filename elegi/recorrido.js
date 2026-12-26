@@ -9,7 +9,7 @@ const L={
  parrilla:{n:'Parrilla de Olivia',o:[-5,1.68,3.9],y:-20,m:-40,p:-8,t:'Parrilla de Olivia',s:'Individual, al costado de la cabaña y junto a los árboles.',ir:[['galeria',-1.8,.3,2.6],['frente',2.3,.1,9.4]]},
  sofia:{n:'Sofía',o:[9,1.68,9.6],y:22,m:2,p:-2,t:'Cabaña Sofía',s:'Parrilla individual al frente, pasando el camino de piedras.',ir:[['frente',2.8,.1,9.6],['pileta',9.4,.1,15.4]]},
  pileta:{n:'Pileta',o:[8.7,1.76,20.15],y:12,p:-9,t:'Pileta',s:'Con deck, reposeras y sombrillas, frente a las cabañas.',ir:[['sofia',8.6,.1,10.6]]}};
-const PESO={'cocina':1420791,'dormitorio':1549211,'frente-noche':2154117,'frente':2583181,'galeria':1975772,'living-noche':1336329,'living':1490582,'parrilla':2914282,'pileta':1839182,'sofia':2535174};
+const PESO={'cocina':1541451,'dormitorio':1549211,'frente-noche':2154117,'frente':2583181,'galeria':1975772,'living-noche':1451187,'living':1615724,'parrilla':2914282,'pileta':1839182,'sofia':2535174};
 const $=i=>document.getElementById(i),cv=$('v'),gl=cv.getContext('webgl2',{antialias:false})||cv.getContext('webgl'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.PI/180;
 if(!gl)$('carga').innerHTML='<b>Este navegador no puede mostrar el recorrido</b><p>Probá en Chrome o Safari actualizado.</p>';else{
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
@@ -23,7 +23,7 @@ const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);
 const tex=im=>{let s=im;if(im.width>mx){s=document.createElement('canvas');s.width=mx;s.height=mx/2;s.getContext('2d').drawImage(im,0,0,mx,mx/2)}const t=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);
  for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t};
 const foto=b=>new Promise((r,x)=>{const i=new Image,l=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(l);r(i)};i.onerror=x;i.src=l});
-const baja=async(n,av)=>{const r=await fetch('vistas/'+n+'.jpg');if(!r.ok)throw Error(n);if(!av||!r.body)return foto(await r.blob());const l=r.body.getReader(),c=[];let g=0;for(;;){const{done,value}=await l.read();if(done)break;c.push(value);g+=value.length;av(Math.min(1,g/(PESO[n]||3e6)))}return foto(new Blob(c,{type:'image/jpeg'}))};
+const baja=async(n,av)=>{const r=await fetch('vistas/'+n+'.jpg?v=2');if(!r.ok)throw Error(n);if(!av||!r.body)return foto(await r.blob());const l=r.body.getReader(),c=[];let g=0;for(;;){const{done,value}=await l.read();if(done)break;c.push(value);g+=value.length;av(Math.min(1,g/(PESO[n]||3e6)))}return foto(new Blob(c,{type:'image/jpeg'}))};
 // memoria: guarda las 3 últimas en alta
 const T={},uso=[];const ocupa=n=>{const i=uso.indexOf(n);if(i>=0)uso.splice(i,1);uso.push(n);while(uso.length>3){const v=uso.shift();if(T[v]&&T[v].t!=tA&&T[v].t!=tB){gl.deleteTexture(T[v].t);delete T[v]}}};
 let act='',noc=false,yaw=0,pit=0,fov=78,tA=null,tB=null,k=1,dA=[0,0,-1],giro=!quieto,ped=0;
@@ -32,7 +32,7 @@ const arch=n=>n+(noc&&L[n].no?'-noche':'');
 async function ir(n,desde,mismo){const id=++ped,v=L[n],a=arch(n),b=$('barra');b.style.opacity=1;b.style.width='8%';
  try{if(!T[a]){const i=await baja('chica/'+a);if(id!=ped)return;T[a]={t:tex(i),alta:false}}
   dA=dir(yaw,pit);tA=tB;tB=T[a].t;k=tA&&!quieto?0:1;if(desde&&!quieto){const g=desde;dA=dir(g[0],g[1])}
-  act=n;if(!mismo){yaw=(innerWidth<innerHeight&&v.m||v.y)*R;pit=v.p*R;fov=78}panel();$('carga').style.opacity=0;setTimeout(()=>$('carga').style.display='none',500);
+  act=n;if(!mismo){yaw=(innerWidth<innerHeight&&v.m||v.y)*R;pit=v.p*R;fov=78;av=0}panel();$('carga').style.opacity=0;setTimeout(()=>$('carga').style.display='none',500);
   if(!T[a].alta){const i=await baja(a,x=>{if(id==ped)b.style.width=8+x*92+'%'});if(T[a]){const vieja=T[a].t,nu=tex(i);if(tB==vieja)tB=nu;if(tA==vieja)tA=nu;gl.deleteTexture(vieja);T[a]={t:nu,alta:true}}}
   ocupa(a);if(id==ped){b.style.width='100%';b.style.opacity=0;setTimeout(()=>{if(id==ped)b.style.width=0},450)}
  }catch(e){if(id==ped){b.style.opacity=0;$('dato').textContent='No se pudo cargar esta vista. Revisá la conexión y tocá de nuevo.';$('carga').style.display='none'}}}
@@ -43,16 +43,24 @@ function panel(){const v=L[act];$('dato').replaceChildren(Object.assign(document
  v.ir.forEach(([d,x,y,z],i)=>{$('paso'+i).onclick=()=>{const g=[x-v.o[0],y-v.o[1],z-v.o[2]],l=Math.hypot(...g);ir(d,[Math.atan2(g[0],-g[2]),Math.asin(g[1]/l)*.4])}})}
 $('vistas').onclick=e=>{const b=e.target.closest('button');if(b)ir(b.id.slice(2))};
 $('noche').onclick=()=>{noc=!noc;ir(act,null,true)};
-$('verm').onclick=()=>{const m=$('maq');if(!m.firstChild){m.innerHTML='<iframe src="maqueta.html" title="Maqueta 3D de las cabañas"></iframe><button id="cm">Volver al 360</button>';$('cm').onclick=()=>{m.hidden=true;m.innerHTML='';cv.focus()}}m.hidden=false;$('cm').focus()};
+// Reservar: dentro de la web abre la ficha de esa cabaña; suelto, va a la página de reservas
+const CAB={sofia:'sofia',pileta:''};
+$('res').onclick=()=>{const c=act in CAB?CAB[act]:'olivia';if(parent!==self&&/(^|\.)aromasdecampo\.ar$/.test(location.hostname))parent.postMessage(c?{cab:c}:{fechas:1},location.origin);else open('https://aromasdecampo.ar/elegi','_blank','noopener')};
+// Caminar: tocar el piso o hacia un lugar lleva al punto que está en esa dirección
+const hacia=(d,tope)=>{const v=L[act];let m=-1,b=Math.cos(tope*R);v.ir.forEach(([n,x,y,z],i)=>{const g=[x-v.o[0],0,z-v.o[2]],l=Math.hypot(...g),q=Math.hypot(d[0],d[2]);if(!l||!q)return;const c=(g[0]*d[0]+g[2]*d[2])/l/q;if(c>b){b=c;m=i}});if(m<0||k<1)return false;$('paso'+m).click();return true};
+const rayo=(x,y)=>{const w=cv.clientWidth,h=cv.clientHeight,lg=Math.tan(fov*R/2)*(w>h?1:1.42),ex=w>h?lg:lg*w/h,ey=w>h?lg*h/w:lg,Z=dir(yaw,pit-.10*(h>w?1:.7)*fov/78),X=[Math.cos(yaw),0,Math.sin(yaw)],Y=cruz(X,Z),a=(x/w*2-1)*ex,b=(1-y/h*2)*ey;return[0,1,2].map(i=>Z[i]+X[i]*a+Y[i]*b)};
+let toque=null,av=0;
 const D=new Map;let pz=0,vy=0,vp=0;
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);D.set(e.pointerId,[e.clientX,e.clientY]);giro=false;pz=vy=vp=0};
-cv.onpointerup=cv.onpointercancel=e=>{D.delete(e.pointerId);pz=0};
-const zoom=f=>fov=Math.max(38,Math.min(95,fov*f));
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);D.set(e.pointerId,[e.clientX,e.clientY]);giro=false;pz=vy=vp=0;toque=D.size==1?[e.clientX,e.clientY,e.timeStamp]:null};
+cv.onpointerup=e=>{D.delete(e.pointerId);pz=0;if(toque&&e.timeStamp-toque[2]<450&&Math.hypot(e.clientX-toque[0],e.clientY-toque[1])<10){vy=vp=0;const r=cv.getBoundingClientRect();hacia(rayo(e.clientX-r.left,e.clientY-r.top),42)}toque=null};
+cv.onpointercancel=e=>{D.delete(e.pointerId);pz=0;toque=null};
+// acercarse hasta el tope hace avanzar al lugar que tenés enfrente
+const zoom=f=>{const q=fov*f;fov=Math.max(38,Math.min(95,q));if(q<38){av+=38-q;if(av>7){av=0;hacia(dir(yaw,0),50)}}else av=0};
 cv.onpointermove=e=>{const q=D.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];D.set(e.pointerId,[e.clientX,e.clientY]);if(D.size==1){const s=fov*R/Math.max(cv.clientHeight,cv.clientWidth);vy=-dx*s*1.15;vp=dy*s*1.15;yaw+=vy;pit+=vp}else{const[a,b]=[...D.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pz)zoom(pz/d);pz=d}};
 cv.addEventListener('wheel',e=>{e.preventDefault();giro=false;zoom(Math.exp(e.deltaY*.001))},{passive:false});
-cv.onkeydown=e=>{const m={ArrowLeft:[-.09,0],ArrowRight:[.09,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(m){e.preventDefault();giro=false;yaw+=m[0];pit+=m[1]}else if(e.key=='+'||e.key=='-')zoom(e.key=='+'?.9:1.1)};
+cv.onkeydown=e=>{const m={ArrowLeft:[-.09,0],ArrowRight:[.09,0],PageUp:[0,.06],PageDown:[0,-.06],a:[-.09,0],d:[.09,0]}[e.key];if(e.key=='ArrowUp'||e.key=='w'){e.preventDefault();giro=false;hacia(dir(yaw,0),65)}else if(e.key=='ArrowDown'||e.key=='s'){e.preventDefault();giro=false;hacia(dir(yaw+Math.PI,0),90)}else if(m){e.preventDefault();giro=false;yaw+=m[0];pit+=m[1]}else if(e.key=='+'||e.key=='-')zoom(e.key=='+'?.9:1.1)};
 let ant=0;const cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],pto=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-function cuadro(t){requestAnimationFrame(cuadro);if(document.hidden||!tB||!$('maq').hidden)return;const dt=Math.min(.05,(t-ant)/1000);ant=t;const e=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*e),h=Math.round(cv.clientHeight*e);if(w<2)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+function cuadro(t){requestAnimationFrame(cuadro);if(document.hidden||!tB)return;const dt=Math.min(.05,(t-ant)/1000);ant=t;const e=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*e),h=Math.round(cv.clientHeight*e);if(w<2)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
  if(!D.size&&!quieto){yaw+=vy;pit+=vp;vy*=.93;vp*=.93;if(giro)yaw+=dt*.035}pit=Math.max(-1.45,Math.min(1.45,pit));
  // el campo de visión se mide sobre el lado más largo
  const lg=Math.tan(fov*R/2)*(w>h?1:1.42),ex=w>h?lg:lg*w/h,ey=w>h?lg*h/w:lg,pc=pit-.10*(h>w?1:.7)*fov/78;

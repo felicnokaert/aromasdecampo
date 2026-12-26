@@ -3,7 +3,7 @@
 <base href="/elegi/">
 <meta name="robots" content="noindex">
 <title>Recorrido 360 Aromas de Campo</title>
-<meta name="claude:search" content="Recorrido virtual 360 de las cabañas de tronco Aromas de Campo, en Colón, Entre Ríos. Se mira alrededor arrastrando y se pasa de la galería al living, la cocina, el dormitorio, la parrilla y la pileta, de día y de noche. Incluye una maqueta 3D que se gira. Tour virtual, visita 360, render.">
+<meta name="claude:search" content="Recorrido virtual 360 de las cabañas de tronco Aromas de Campo, en Colón, Entre Ríos. Se mira alrededor arrastrando y se pasa de la galería al living, la cocina, el dormitorio, la parrilla y la pileta, de día y de noche. Tour virtual, visita 360, render.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
 <style>
@@ -30,17 +30,17 @@ small{display:block;padding:0 18px;font-size:13px;color:#d9d3c3}small a{color:va
 #barra{position:absolute;left:0;top:0;height:4px;width:0;background:var(--m);transition:width .2s,opacity .4s}
 #carga{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--n);padding:24px;transition:opacity .5s}
 #carga b{font:700 32px/1.05 Rokkitt,Georgia,serif}
-#maq{position:absolute;inset:0;background:var(--n)}#maq[hidden]{display:none}#maq iframe{width:100%;height:100%;border:0;display:block}#maq button{position:absolute;right:16px;top:16px}
-</style></head><body>
+#res{background:#D2662A;color:#fff}
+.inc header{display:none}.inc #panel{padding-top:26px;padding-bottom:4px}.inc #dato{margin-bottom:6px;font-size:14px}.inc .fila{padding-bottom:8px}.inc small i{display:none}
+</style></head><body><script>if(/[?&]embed/.test(location.search))document.body.className='inc'</script>
 <canvas id="v" tabindex="0" aria-label="Vista 360. Arrastrá para mirar alrededor."></canvas>
 <div id="p"></div>
 <header><h1>Aromas de Campo</h1><p>Recorrido 360, Colón, Entre Ríos</p></header>
 <div id="panel"><p id="dato" aria-live="polite"></p>
 <nav class="fila" id="vistas" aria-label="Lugares"></nav>
-<div class="fila"><button id="noche" aria-pressed="false">Ver de noche</button><button id="verm">Maqueta 3D</button></div>
-<small>Recreación 3D hecha con fotos y la escala del mapa. No son fotografías.</small></div>
+<div class="fila"><button id="noche" aria-pressed="false">Ver de noche</button><button id="res">Reservar</button></div>
+<small>Arrastrá para mirar y tocá el piso para caminar. <i style="font-style:normal">Recreación 3D hecha con fotos y la escala del mapa. No son fotografías.</i></small></div>
 <div id="barra"></div>
-<div id="maq" hidden></div>
 <div id="carga"><b>Abriendo la tranquera</b></div>
-<script src="recorrido.js"></script>
+<script src="recorrido.js?v=2"></script>
 </body></html>

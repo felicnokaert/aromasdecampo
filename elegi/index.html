@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <base href="/elegi/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recorrido 3D y reserva — Aromas de Campo</title>
-<meta name="description" content="Recorré el complejo en una maqueta 3D, elegí tu cabaña de troncos en Colón, Entre Ríos, mirá la disponibilidad y reservá directo, sin comisión.">
+<title>Recorrido 360 y reserva — Aromas de Campo</title>
+<meta name="description" content="Recorré las cabañas en 360, elegí tu cabaña de troncos en Colón, Entre Ríos, mirá la disponibilidad y reservá directo, sin comisión.">
 <link rel="canonical" href="https://aromasdecampo.ar/elegi">
-<meta property="og:title" content="Recorrido 3D y reserva — Aromas de Campo">
-<meta property="og:description" content="Maqueta 3D del complejo, recorrido 360 de cada cabaña y reserva directa.">
+<meta property="og:title" content="Recorrido 360 y reserva — Aromas de Campo">
+<meta property="og:description" content="Caminá las cabañas y la pileta en 360 y reservá directo.">
 <meta property="og:image" content="https://aromasdecampo.ar/fotos/hd/recorrido-dia.jpg">
 <link rel="icon" type="image/png" href="/logo/favicon-dark.png">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,6 @@ header .tag{margin-left:auto;font-size:13px;background:#ffffff1f;border-radius:9
 .escena{position:relative;border-radius:16px;overflow:hidden;background:#17241a;height:min(70vh,600px)}
 @media(min-width:900px){.escena{height:min(76vh,680px)}}
 .escena iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.escena .pista{position:absolute;left:12px;top:12px;font-size:13px;font-weight:600;color:#fffaf1;background:#17241ad0;border-radius:99px;padding:6px 12px;pointer-events:none}
 .escena .agr{position:absolute;right:12px;top:12px;border:0;border-radius:99px;min-height:44px;padding:0 16px;background:#fffaf1;color:#24301F;font-weight:600}
 .cuando{padding:20px 0 6px}
 .cuando .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px}
@@ -131,12 +130,11 @@ header .tag{text-decoration:none;color:#F2EADB}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/" aria-label="Aromas de Campo, inicio"><img src="/logo/aromas-blanco.png" alt="Aromas de Campo"></a><a class="tag" href="/reservar">Reservar sin 3D</a></div></header>
+<header><div class="wrap"><a href="/" aria-label="Aromas de Campo, inicio"><img src="/logo/aromas-blanco.png" alt="Aromas de Campo"></a><a class="tag" href="/reservar">Ir a reservar</a></div></header>
 <section class="hero"><div class="wrap">
   <div class="tit"><h1>Elegí tu cabaña</h1><p>Colón, Entre Ríos · reservá directo, sin comisión de Airbnb ni Booking</p></div>
   <div class="escena">
-    <iframe id="maq3d" src="maqueta.html?embed&v=0" title="Maqueta 3D del complejo. Arrastrá para girar y tocá una cabaña para verla."></iframe>
-    <span class="pista">Tocá una cabaña</span>
+    <iframe id="maq3d" src="recorrido.html?embed&v=2" title="Recorrido 360 de las cabañas. Arrastrá para mirar y tocá el piso para caminar."></iframe>
     <button class="agr" id="agrandar">Pantalla completa</button>
   </div>
 </div></section>
@@ -156,7 +154,7 @@ header .tag{text-decoration:none;color:#F2EADB}
     <div class="filas" id="filas"></div>
   </section>
 </main>
-<footer><div class="wrap">La maqueta y el recorrido 360 son recreaciones 3D hechas con fotos y medidas estimadas, no fotografías. Precios y disponibilidad en vivo. <a href="/">Volver al inicio</a></div></footer>
+<footer><div class="wrap">El recorrido 360 es una recreación 3D hecha con fotos y medidas estimadas, no son fotografías. Precios y disponibilidad en vivo. <a href="/">Volver al inicio</a></div></footer>
 
 <div class="velo" id="velo"></div>
 <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="h-tit"></div>
@@ -171,11 +169,11 @@ header .tag{text-decoration:none;color:#F2EADB}
 (() => {
 const A = window.Aromas, db = window.db;
 const $ = i => document.getElementById(i);
-// datos que no están en la base: fotos de cada cabaña, dónde queda y punto de vista en la maqueta
+// datos que no están en la base: fotos de cada cabaña, dónde queda y con qué vista del 360 se abre
 const EXTRA = {
-  olivia: { vista3d: 1, r360: 'frente', donde: 'La primera de la izquierda. Parrilla al costado, junto a los árboles.',
+  olivia: { r360: 'frente', donde: 'La primera de la izquierda. Parrilla al costado, junto a los árboles.',
     fotos: ['/fotos/cabana-2.jpg', '/fotos/hd/cabana_frente.jpg', '/fotos/hd/living_cocina.jpg', '/fotos/hd/cocina.jpg', '/fotos/hd/dormitorio1.jpg', '/fotos/hd/mate.jpg'] },
-  sofia: { vista3d: 2, r360: 'sofia', donde: 'La del medio. Parrilla al frente, pasando el camino.',
+  sofia: { r360: 'sofia', donde: 'La del medio. Parrilla al frente, pasando el camino.',
     fotos: ['/fotos/cabana-1.jpg', '/fotos/hd/dormitorio2.jpg', '/fotos/hd/pileta_atardecer.jpg', '/fotos/hd/pileta_dia.jpg'] }
 };
 const CAP = 4, MESES = 12;
@@ -204,23 +202,22 @@ async function cotizarTodas() {
   const r = await Promise.all(CABS.map(c => db.rpc('cotizar', { p_cabana: c.id, p_entrada: E.ent, p_salida: sal, p_personas: E.per })));
   if (id !== pedido) return;
   r.forEach((x, i) => cotiz[CABS[i].id] = x.error ? { ok: false, error: 'No pudimos calcular el precio. Probá de nuevo.' } : x.data);
-  dibujarLista(); if (E.cab) dibujarHoja(); avisarMaqueta();
+  dibujarLista(); if (E.cab) dibujarHoja();
   const n = CABS.filter(c => cotiz[c.id] && cotiz[c.id].ok).length;
   $('aviso').textContent = E.sel ? 'Ahora tocá el día de salida.' : n ? '' : ((cotiz[CABS[0].id] || {}).error || '');
 }
 const q = c => cotiz[c.id] || { ok: false };
 
-/* maqueta 3D */
+/* recorrido 360: el botón Reservar abre la ficha de la cabaña que se está mirando */
 const maq = $('maq3d');
-function avisarMaqueta() { const est = {}; CABS.forEach(c => est[c.slug] = q(c).ok ? 'libre' : 'ocup'); maq.contentWindow && maq.contentWindow.postMessage({ estados: est }, location.origin); }
 addEventListener('message', e => {
   const d = e.data; if (e.origin !== location.origin || !d || typeof d !== 'object') return;
   if (e.source === maq.contentWindow || e.source === $('c-frame').contentWindow) {
-    if (d.listo) avisarMaqueta();
-    if (typeof d.cab === 'string') { const c = CABS.find(x => x.slug === d.cab); if (c) { if (e.source !== maq.contentWindow) cerrarCapa(); abrir(c.id, true); } }
+    if (d.fechas) { cerrarCapa(); $('cuando').scrollIntoView(); }
+    if (typeof d.cab === 'string') { const c = CABS.find(x => x.slug === d.cab); if (c) { if (e.source !== maq.contentWindow) cerrarCapa(); abrir(c.id); } }
   }
 });
-$('agrandar').onclick = () => abrirCapa('Maqueta 3D del complejo', 'maqueta.html?v=0');
+$('agrandar').onclick = () => abrirCapa('Recorrido 360 de las cabañas', 'recorrido.html?v=2');
 
 /* calendario */
 function mes(m, clase) {
@@ -261,9 +258,8 @@ function dibujarLista() {
 $('filas').addEventListener('click', e => { const b = e.target.closest('[data-cab]'); if (b) abrir(+b.dataset.cab); });
 
 /* ficha */
-function abrir(id, desde3d) {
+function abrir(id) {
   E.cab = id; const c = CABS.find(x => x.id === id);
-  if (!desde3d && c && maq.contentWindow) maq.contentWindow.postMessage({ ver: c.vista3d }, location.origin);
   A.track('cabana_3d', c ? c.nombre : '');
   $('velo').classList.add('on'); $('hoja').classList.add('on'); dibujarHoja(); $('hoja').scrollTop = 0; setTimeout(() => $('h-cerrar') && $('h-cerrar').focus(), 50);
 }
@@ -283,7 +279,7 @@ function dibujarHoja() {
     <div class="estado">${x.ok ? `<span class="ok">Libre</span> · ${fechas}<button class="cambiar" id="h-fechas">Cambiar</button><br><b>${A.pesos(x.total)}</b> en total · seña ${A.pesos(x.sena)}${x.consultas > 0 ? `<span class="urg">Hay ${x.consultas === 1 ? 'otra consulta' : x.consultas + ' consultas más'} por estas fechas.</span>` : ''}` : `<span class="mal">${A.esc(x.error || 'Calculando…')}</span><br>${fechas}<button class="cambiar" id="h-fechas">Cambiar fechas</button>`}</div>
     <div class="acciones"><button class="btn" id="h-360">Recorrido 360°</button>${x.ok ? `<a class="btn pri" id="h-reservar" href="${link}" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Reservar</a>` : `<button class="btn pri" disabled>Reservar</button>`}</div>
     ${equipo.length ? `<ul class="equipo">${equipo.map(e => `<li>${A.esc(e)}</li>`).join('')}</ul>` : ''}</div>`;
-  $('h-360').onclick = () => abrirCapa(c.nombre + ' en 360°', 'recorrido.html#' + c.r360);
+  $('h-360').onclick = () => abrirCapa(c.nombre + ' en 360°', 'recorrido.html?v=2#' + c.r360);
   $('h-fechas').onclick = () => { cerrar(); $('cuando').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   if ($('h-reservar')) $('h-reservar').onclick = () => A.track('reservar_3d', c.nombre);
   $('h-cerrar').onclick = cerrar;

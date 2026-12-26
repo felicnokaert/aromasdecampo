@@ -340,7 +340,7 @@
     const elegida = estado.cabanas.find(x => x.slug === pedida) || estado.cabanas[0];
     estado.cab = elegida ? elegida.id : null;
     const h = A.fecha(hoy); estado.mesBase = new Date(h.getFullYear(), h.getMonth(), 1);
-    // Llegada desde la maqueta 3D (/elegi): ?cabana=...&entrada=AAAA-MM-DD&salida=AAAA-MM-DD&personas=N
+    // Llegada desde el recorrido 360 (/elegi): ?cabana=...&entrada=AAAA-MM-DD&salida=AAAA-MM-DD&personas=N
     const qp = new URLSearchParams(location.search), pe = qp.get('entrada'), ps = qp.get('salida'), pp = Number(qp.get('personas'));
     if (pp >= 1 && pp <= 4) estado.personas = pp;
     const esFecha = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
