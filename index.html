@@ -761,7 +761,7 @@
     db.from('preguntas').select('pregunta,respuesta').eq('visible', true).order('orden'),
     db.from('ajustes').select('aviso,google_puntaje,google_cantidad,google_url,descuento_semana_pct,checkin,checkout').single(),
     db.from('resenas').select('nombre,ciudad,estrellas,texto,respuesta,fuente,creada').eq('aprobada', true).order('creada', { ascending: false }),
-    db.from('fotos').select('id,cabana_id,ruta,miniatura,lugar,descripcion,portada,orden').order('portada', { ascending: false }).order('orden'),
+    db.from('fotos').select('id,cabana_id,ruta,miniatura,lugar,descripcion,portada,orden,huella').order('portada', { ascending: false }).order('orden'),
     db.from('textos').select('clave,valor')
   ]).then(function (r) {
     /* textos editables desde el panel: lo que va entre *asteriscos* sale en color */
@@ -772,6 +772,18 @@
       });
     });
     var cabs = r[0].data || [], cal = r[1].data || [], faq = r[2].data || [], aj = r[3].data || {}, res = r[4].data || [], fotos = r[5].data || [];
+    /* sin fotos repetidas: misma foto (mismo archivo) o casi igual (huella visual parecida) se muestra una sola vez */
+    function difHuella(a, b) { var d = 0; for (var i = 0; i < 16; i++) { var x = parseInt(a[i], 16) ^ parseInt(b[i], 16); while (x) { d += x & 1; x >>= 1; } } return d; }
+    function sinRepetidas(lista) {
+      var vistas = [], rutas = {};
+      return lista.filter(function (f) {
+        if (rutas[f.ruta]) return false;
+        if (f.huella && f.huella.length === 16 && vistas.some(function (h) { return difHuella(h, f.huella) <= 12; })) return false;
+        rutas[f.ruta] = true; if (f.huella && f.huella.length === 16) vistas.push(f.huella);
+        return true;
+      });
+    }
+    var galeria = sinRepetidas(fotos);
 
     /* cabañas */
     var minimo = {}, proxLibre = {};
@@ -788,7 +800,7 @@
     }
     var html = cabs.map(function (c) {
       var propias = fotos.filter(function (f) { return f.cabana_id === c.id; });
-      var lista = propias.concat(fotos.filter(function (f) { return f.cabana_id === null && f.lugar === 'interior'; }));
+      var lista = sinRepetidas(propias.concat(fotos.filter(function (f) { return f.cabana_id === null && f.lugar === 'interior'; })));
       if (!lista.length) lista = [{ ruta: 'fotos/cabana-1.jpg', descripcion: 'Cabaña ' + c.nombre }];
       lista = lista.slice(0, 15); // el carrusel muestra hasta 15; el visor las muestra todas
       var p = minimo[c.id] || c.precio_base;
@@ -808,7 +820,7 @@
     var lc = $('#listaCabanas'); lc.innerHTML = html; observar(lc);
     lc.querySelectorAll('.cab[data-cab]').forEach(function (art) {
       var id = +art.dataset.cab, pista = art.querySelector('.pista'), cuenta = art.querySelector('.cuenta');
-      var propias = fotos.filter(function (f) { return f.cabana_id === id; }).concat(fotos.filter(function (f) { return f.cabana_id === null && f.lugar === 'interior'; }));
+      var propias = sinRepetidas(fotos.filter(function (f) { return f.cabana_id === id; }).concat(fotos.filter(function (f) { return f.cabana_id === null && f.lugar === 'interior'; })));
       pista.addEventListener('scroll', function () { if (cuenta) cuenta.textContent = (Math.round(pista.scrollLeft / pista.clientWidth) + 1) + ' / ' + pista.children.length; }, { passive: true });
       pista.addEventListener('click', function (e) { var img = e.target.closest('img'); if (img && propias.length) abrirVisor(propias, +img.dataset.i); });
       var fl = art.querySelectorAll('.flechas button');
@@ -817,13 +829,13 @@
 
     /* fotos */
     var filtrosEl = $('#filtros'), mosaico = $('#mosaico');
-    var lugares = ['todas'].concat(Object.keys(LUGARES).filter(function (l) { return fotos.some(function (f) { return f.lugar === l; }); }));
+    var lugares = ['todas'].concat(Object.keys(LUGARES).filter(function (l) { return galeria.some(function (f) { return f.lugar === l; }); }));
     var nombres = {}; cabs.forEach(function (c) { nombres[c.id] = c.nombre; });
-    filtrosEl.innerHTML = lugares.map(function (l, i) { return '<button aria-pressed="' + (i === 0) + '" data-l="' + l + '">' + (l === 'todas' ? 'Todas (' + fotos.length + ')' : LUGARES[l]) + '</button>'; }).join('');
+    filtrosEl.innerHTML = lugares.map(function (l, i) { return '<button aria-pressed="' + (i === 0) + '" data-l="' + l + '">' + (l === 'todas' ? 'Todas (' + galeria.length + ')' : LUGARES[l]) + '</button>'; }).join('');
     var POR_PAGINA = 15, pagina = 0, filtroActual = 'todas';
     function pintarFotos(l, pag, subir) {
       filtroActual = l; pagina = pag || 0;
-      var lista = l === 'todas' ? fotos : fotos.filter(function (f) { return f.lugar === l; });
+      var lista = l === 'todas' ? galeria : galeria.filter(function (f) { return f.lugar === l; });
       var total = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
       if (pagina >= total) pagina = total - 1;
       var desde = pagina * POR_PAGINA;
