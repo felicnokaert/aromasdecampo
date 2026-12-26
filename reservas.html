@@ -435,9 +435,10 @@
       const d = dia(f);
       if (!d || !d.libre) return;
       estado.entrada = f; estado.salida = null; estado.cotizacion = null;
+      estado.extendido = false; estado.avisoMinimo = '';
       A.track('calendario', cabActual().nombre);
     } else if (rangoLibre(estado.entrada, f)) {
-      estado.salida = f;
+      estado.salida = f; estado.extendido = false; estado.avisoMinimo = '';
     } else {
       estado.entrada = f; estado.salida = null;
     }
@@ -450,7 +451,17 @@
     $('resumen').innerHTML = '<div class="puntos" role="status" aria-label="Calculando"><i></i><i></i><i></i></div><p class="puntos-txt">Calculando tu estadía…</p>';
     const { data, error } = await db.rpc('cotizar', { p_cabana: estado.cab, p_entrada: estado.entrada, p_salida: estado.salida, p_personas: estado.personas });
     estado.cotizacion = error ? { ok: false, error: 'No pudimos calcular el precio. Probá de nuevo.' } : data;
-    if (!error) A.track('cotizacion', `${cabActual().nombre} ${estado.entrada} ${data.noches}n`);
+    if (!error) A.track('cotizacion', `${cabActual().nombre} ${estado.entrada} ${data.noches}n ${data.ok ? 'ok' : 'no'}`);
+    // Si eligió menos noches que el mínimo (ej. 3 en verano) y esas noches están libres,
+    // le marcamos el mínimo solo en vez de mostrarle un error.
+    if (!error && !data.ok && data.minimo > data.noches && !estado.extendido) {
+      const nuevaSalida = A.sumar(estado.entrada, data.minimo);
+      if (rangoLibre(estado.entrada, nuevaSalida)) {
+        estado.extendido = true; estado.salida = nuevaSalida;
+        estado.avisoMinimo = `Para esas fechas la estadía mínima es de ${data.minimo} noches, así que te marcamos ${data.minimo}. Si querés más, tocá otro día de salida.`;
+        pintarCalendario(); refrescarLinksWA(); return cotizar();
+      }
+    }
     pintarResumen();
   }
 
@@ -469,6 +480,7 @@
       <div class="linea"><span>Personas</span><span>${estado.personas}</span></div>`;
     if (q.total) html += `<div class="linea total"><span>Total</span><span data-contar="${q.total}">${A.pesos(q.total)}</span></div>
       <div class="linea sena"><span>Seña para reservar</span><span>${A.pesos(q.sena)}</span></div>`;
+    if (q.ok && estado.avisoMinimo) html += `<p class="pista-noches" style="margin:.6rem 0">${A.esc(estado.avisoMinimo)}</p>`;
     if (q.ok && q.consultas > 0) html += `<p class="urgencia">🔥 Hay ${q.consultas === 1 ? 'otra consulta' : q.consultas + ' consultas más'} por estas fechas. Se las queda quien primero pague la seña.</p>`;
     if (!q.ok) {
       r.innerHTML = html + `<p class="error">${A.esc(q.error || 'Esas fechas no están disponibles.')}</p>
@@ -486,7 +498,8 @@
         <button class="btn" type="submit">Reservar estas fechas</button>
         <p class="nota">Todavía no pagás nada. Te mostramos los datos para transferir la seña. <b>La reserva se confirma cuando nos mandás el comprobante de la seña</b>: hasta ese momento las fechas siguen disponibles para otras personas. <button type="button" id="verCancel" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer">Ver política de cancelación</button></p>
         <div id="textoCancel" class="nota" hidden style="margin-top:.5rem;white-space:pre-line"></div>
-      </form>`;
+      </form>
+      <a class="btn-wa" style="justify-content:center;width:100%;padding:.8rem;margin-top:.8rem" target="_blank" rel="noopener" href="${waLink(`Hola! Vi en la web la cabaña ${cab.nombre} del ${A.lindo(estado.entrada)} al ${A.lindo(estado.salida)}, ${estado.personas} personas, total ${A.pesos(q.total)}. Antes de reservar quiero consultar algo.`)}" aria-label="WhatsApp con estas fechas">Prefiero consultar estas fechas por WhatsApp</a>`;
     contar(r); $('form').onsubmit = enviar;
   }
 
