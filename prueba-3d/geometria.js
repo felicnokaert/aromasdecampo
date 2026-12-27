@@ -192,7 +192,7 @@ function cabana(tipo=''){
  B.cil([-.95,0,-2.95],[-.95,.03,-2.95],.17,.17,18,C.blanco,14);B.cil([-.95,0,-2.95],[-.95,1.1,-2.95],.014,.014,8,C.blanco,14);B.en(-.95,1.2,-2.92,.5,()=>{for(const r of[.19,.14,.09])for(let i=0;i<20;i++){const g=i/20*6.283,h=(i+1)/20*6.283;B.cil([Math.cos(g)*r,Math.sin(g)*r,.05],[Math.cos(h)*r,Math.sin(h)*r,.05],.004,.004,4,C.blanco,14,{sin:1})}for(let i=0;i<3;i++){const g=i*2.094;B.elip(Math.cos(g)*.08,Math.sin(g)*.08,.02,.07,.07,.008,lin('#7fb1c4'),14,10)}B.cil([0,0,-.1],[0,0,.03],.045,.03,10,C.blanco,14)});
  });
  B.en(0.3,0,0,0,()=>{
- // COCINA: heladera, mesada de tronco, cocina, microondas, garrafa
+ // COCINA: heladera, mesada de tronco, cocina, microondas (sin garrafa)
  B.caja(.12,.04,-3.48,.72,1.6,-2.9,C.blanco,14);B.caja(.12,1.14,-2.9,.72,1.15,-2.895,lin('#8f9396'));B.cil([.18,1.2,-2.87],[.18,1.45,-2.87],.012,.012,8,C.acero,14);B.cil([.18,.75,-2.87],[.18,1.08,-2.87],.012,.012,8,C.acero,14);
  {const y=.88,N=22,P=[];for(let i=0;i<=N;i++){const x=.82+1.55*i/N;P.push([x,-2.98+.045*Math.sin(x*5)+.03*Math.sin(x*11+1)])}
   const m=lin('#c0762c');for(let i=0;i<N;i++){const[a,p]=P[i],[b,q]=P[i+1],uv=(z)=>[[a,z],[b,z]];B.quad([a,y,p],[b,y,q],[b,y,-3.5],[a,y,-3.5],m,2,[[a,p],[b,q],[b,-3.5],[a,-3.5]]);B.quad([a,y-.055,p-.02],[b,y-.055,q-.02],[b,y,q],[a,y,p],C.osc,2,[[a,0],[b,0],[b,.05],[a,.05]]);B.quad([a,y-.055,-3.5],[b,y-.055,-3.5],[b,y-.055,q-.02],[a,y-.055,p-.02],C.osc,2)}}
@@ -204,12 +204,23 @@ function cabana(tipo=''){
  for(const x of[2.56,2.84])for(const z of[-3.36,-3.06]){B.cil([x,.9,z],[x,.915,z],.05,.05,12,C.negro);B.caja(x-.1,.92,z-.006,x+.1,.93,z+.006,C.negro);B.caja(x-.006,.92,z-.1,x+.006,.93,z+.1,C.negro)}
  B.torno(2.84,.93,-3.06,[[.001,0],[.075,0],[.085,.03],[.075,.1],[.03,.13],[.012,.14],[.001,.155]],C.acero,14,18);B.cil([2.77,.99,-3.06],[2.7,1.05,-3.06],.014,.009,8,C.acero,14);
  B.caja(.95,1.4,-3.5,1.75,1.43,-3.12,C.pino,2);B.caja(1.05,1.43,-3.48,1.6,1.74,-3.12,C.blanco,14);B.caja(1.09,1.47,-3.12,1.45,1.7,-3.115,lin('#141618'),14);for(const y of[1.52,1.64])B.cil([1.53,y,-3.12],[1.53,y,-3.105],.022,.022,12,lin('#c9cac8'));
- B.torno(2.85,0,-2.05,[[.001,.0],[.12,0],[.12,.03],[.145,.07],[.145,.33],[.11,.42],[.05,.45],[.05,.5],[.001,.5]],C.azul,14,20);B.torno(2.85,.45,-2.05,[[.09,0],[.095,.1]],C.azul,14,18);
+
  
  });
  B.en(0.3,0,0,0,()=>{
- // baño (ubicación supuesta)
- B.torno(2.75,0,-.55,[[.12,0],[.11,.2],[.19,.38],[.2,.41],[.001,.42]],C.blanco,14,20);B.caja(2.92,.35,-.76,3.1,.78,-.34,C.blanco,14);B.torno(1.9,.0,.02,[[.07,0],[.06,.7],[.22,.8],[.23,.85],[.19,.85],[.05,.78],[.001,.78]],C.blanco,14,20);
+ // baño según Felipe: ducha a lo largo, inodoro enfrente del lavatorio
+ // ducha a lo largo de la pared de afuera: losa de 1 m, zócalo de 20 cm, barral y cortina
+ B.caja(2.2,0,-1.6,3.2,.025,.2,lin('#cfd2d0'),16);B.caja(2.14,0,-1.6,2.22,.2,.2,lin('#dcd9d2'),15);
+ B.cil([2.18,1.96,-1.62],[2.18,1.96,.22],.012,.012,8,C.acero,14);
+ {const cc=lin('#5d8ca6'),N=14,z0=-1.56,z1=-.62;for(let i=0;i<N;i++){const a=z0+(z1-z0)*i/N,b=z0+(z1-z0)*(i+1)/N,xa=2.18+.035*Math.sin(i*1.7),xb=2.18+.035*Math.sin((i+1)*1.7);B.quad([xa,.32,a],[xb,.32,b],[xb,1.93,b],[xa,1.93,a],cc,6,[[a,0],[b,0],[b,1.6],[a,1.6]])}
+  for(let i=0;i<7;i++){const z=z0+(z1-z0)*i/6;B.cil([2.18,1.93,z],[2.18,1.99,z],.008,.008,6,C.acero,14)}}
+ B.cil([3.16,1.05,-.75],[3.16,2.02,-.75],.012,.012,8,C.acero,14);B.cil([3.16,2.02,-.75],[2.98,2.06,-.75],.011,.011,8,C.acero,14);B.cil([2.98,1.99,-.75],[2.98,2.06,-.75],.055,.05,14,C.acero,14);
+ for(const z of[-.86,-.64])B.cil([3.18,1.1,z],[3.12,1.1,z],.025,.02,10,C.acero,14);
+ // inodoro enfrente del lavatorio, contra la pared del fondo y más cerca del living
+ B.torno(1.62,0,-1.2,[[.12,0],[.11,.2],[.19,.38],[.2,.41],[.001,.42]],C.blanco,14,20);B.caja(1.44,.35,-1.6,1.8,.78,-1.42,C.blanco,14);
+ // lavatorio con espejo cuadrado de marco blanco arriba
+ B.torno(1.55,.0,.02,[[.07,0],[.06,.7],[.22,.8],[.23,.85],[.19,.85],[.05,.78],[.001,.78]],C.blanco,14,20);
+ B.caja(1.25,1.02,.13,1.85,1.62,.19,C.blanco,14);B.caja(1.29,1.06,.125,1.81,1.58,.13,lin('#9fb1b8'),14);
  });
  foco(B,1.6,2.45,1.9,yA(1.6));foco(B,-1.45,2.12,-.75,yB(-1.45));foco(B,2.0,2.4,-2.6,yA(2.0));foco(B,2.3,2.25,-.7,yA(2.3))}
  return{B,T,V}}
