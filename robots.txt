@@ -4,5 +4,6 @@ Disallow: /panel
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /cal/
+Disallow: /prueba-3d/
 
 Sitemap: https://aromasdecampo.ar/sitemap.xml
